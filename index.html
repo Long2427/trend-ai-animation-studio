@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Trend Video & Auto Animation Studio (Free 100%)</title>
+    <style>
+        :root {
+            --bg: #070b14;
+            --card: #111827;
+            --card-2: #1e293b;
+            --border: #334155;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --blue: #3b82f6;
+            --green: #10b981;
+            --purple: #8b5cf6;
+            --red: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        header {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: var(--green);
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 24px auto;
+            padding: 0 16px;
+            display: grid;
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tab {
+            background: var(--card-2);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .tab.active {
+            background: var(--blue);
+            border-color: var(--blue);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #090e1a;
+            color: var(--text);
+            margin-top: 6px;
+        }
+
+        button.btn {
+            background: var(--blue);
+            color: #fff;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-green {
+            background: var(--green);
+            color: #052e16;
+        }
+
+        .btn-purple {
+            background: var(--purple);
+        }
+
+        .btn-red {
+            background: var(--red);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .box {
+            background: #090e1a;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            margin-top: 12px;
+        }
+
+        canvas#animCanvas {
+            width: 100%;
+            max-width: 360px;
+            aspect-ratio: 9 / 16;
+            background: #000;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            display: block;
+            margin: 0 auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        th,
+        td {
+            border-bottom: 1px solid var(--border);
+            padding: 10px;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">TREND<span>ANIM</span> AI — Miễn Phí 100%</div>
+        <div id="userStatus" class="muted">Chưa đăng nhập</div>
+    </header>
+
+    <div class="container">
+        <!-- Đăng nhập / Đăng ký -->
+        <div id="authSection" class="card">
+            <h2>Đăng nhập / Đăng ký tài khoản</h2>
+            <p class="muted">Lưu phiên trên máy chủ, mã hóa dữ liệu AES-256-GCM và cấp gói Free 100% ngay khi đăng ký.
+            </p>
+            <div class="grid-3">
+                <div>
+                    <label class="muted">Tên hiển thị</label>
+                    <input id="regName" type="text" placeholder="Tên của bạn" />
+                </div>
+                <div>
+                    <label class="muted">Email</label>
+                    <input id="authEmail" type="email" placeholder="you@example.com" />
+                </div>
+                <div>
+                    <label class="muted">Mật khẩu</label>
+                    <input id="authPass" type="password" placeholder="Tối thiểu 6 ký tự" />
+                </div>
+            </div>
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn" onclick="auth('login')">Đăng nhập</button>
+                <button class="btn btn-green" onclick="auth('register')">Đăng ký miễn phí 100%</button>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="openTab('studioTab', this)">AI Ảnh, Video Xu Hướng & Hoạt Hình</button>
+            <button class="tab" onclick="openTab('planTab', this)">Gói Miễn Phí & Nâng Cấp</button>
+            <button id="adminNavBtn" class="tab hidden" onclick="openTab('adminTab', this)">Quản Trị Chủ Web</button>
+            <button id="logoutNavBtn" class="tab hidden" onclick="logout()">Đăng xuất</button>
+        </div>
+
+        <!-- Tab chính -->
+        <div id="studioTab" class="card">
+            <h2>Kiểm Tra Ảnh + Tạo Video Xu Hướng + Hoạt Hình Tự Động</h2>
+            <div class="grid-2">
+                <div>
+                    <label class="muted">Tải ảnh lên để AI kiểm tra & dựng hoạt hình đẹp</label>
+                    <input id="imgInput" type="file" accept="image/*" onchange="handleImageUpload(event)" />
+
+                    <label class="muted" style="display:block; margin-top:12px;">Chủ đề / Mục tiêu tăng tương tác & theo
+                        dõi</label>
+                    <input id="topicInput" type="text"
+                        placeholder="Ví dụ: Bí quyết học tập nhanh, review đồ công nghệ, lifestyle..." />
+
+                    <label class="muted" style="display:block; margin-top:12px;">Nền tảng mạng xã hội</label>
+                    <select id="platformInput">
+                        <option value="TikTok">TikTok (Tăng Follow & Viral)</option>
+                        <option value="YouTube Shorts">YouTube Shorts (Tăng Sub & View)</option>
+                        <option value="Facebook Reels">Facebook Reels (Tăng Tương Tác & Chia Sẻ)</option>
+                    </select>
+
+                    <label class="muted" style="display:block; margin-top:12px;">Kiểu hoạt hình tự động</label>
+                    <select id="animStyleInput">
+                        <option value="Zoom mượt + Hạt sáng">Zoom mượt + Hạt sáng</option>
+                        <option value="Lia cảnh ngang + Nhịp nhấn chữ">Lia cảnh ngang + Nhịp nhấn chữ</option>
+                        <option value="Nổi bồng bềnh + Ánh sáng xu hướng">Nổi bồng bềnh + Ánh sáng xu hướng</option>
+                    </select>
+
+                    <label class="muted" style="display:block; margin-top:12px;">Số lượng video muốn tạo</label>
+                    <input id="countInput" type="number" min="1" max="50" value="3" />
+
+                    <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+                        <button class="btn btn-green" onclick="runTrendAI()">Phân Tích Ảnh & Tạo Video</button>
+                        <button class="btn btn-purple" onclick="recordAndDownloadWebM()">Xuất Video Hoạt Hình (.WebM
+                            Miễn Phí)</button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="muted">Khung xem trước hoạt hình tự động (9:16)</label>
+                    <div style="margin-top:8px;">
+                        <canvas id="animCanvas" width="540" height="960"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div id="auditResult"></div>
+            <div id="videosResult"></div>
+        </div>
+
+        <!-- Tab gói -->
+        <div id="planTab" class="card hidden">
+            <h2>Hệ Thống Gói (Miễn Phí 100% Có Sẵn)</h2>
+            <div class="grid-3">
+                <div class="box">
+                    <h3>FREE 100%</h3>
+                    <p class="muted">Miễn phí hoàn toàn • Tối đa 5 video/lần • 50 lượt/ngày</p>
+                    <button class="btn btn-green" onclick="changePlan('free')">Dùng gói Free 100%</button>
+                </div>
+                <div class="box">
+                    <h3>PRO</h3>
+                    <p class="muted">Tối đa 20 video/lần • 300 lượt/ngày</p>
+                    <button class="btn" onclick="changePlan('pro')">Chuyển gói Pro</button>
+                </div>
+                <div class="box">
+                    <h3>AGENCY</h3>
+                    <p class="muted">Tối đa 50 video/lần • 1.000 lượt/ngày</p>
+                    <button class="btn btn-purple" onclick="changePlan('agency')">Chuyển gói Agency</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Admin -->
+        <div id="adminTab" class="card hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2>Bảng Quản Trị Của Chủ Web</h2>
+                <button class="btn" onclick="loadAdmin()">Tải lại</button>
+            </div>
+            <div id="adminSummary" class="grid-3" style="margin-top:12px;"></div>
+            <h3>Danh sách người dùng</h3>
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Email</th>
+                            <th>Gói</th>
+                            <th>Vai trò</th>
+                            <th>Lượt dùng</th>
+                            <th>Trạng thái</th>
+                            <th>Quản lý</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTableBody"></tbody>
+                </table>
+            </div>
+            <h3>Nhật ký hệ thống (Giải mã cho Chủ Web)</h3>
+            <div id="adminLogBox" class="box" style="white-space:pre-wrap; max-height:220px; overflow-y:auto;"></div>
+        </div>
+    </div>
+
+    <script>
+        let token = localStorage.getItem("trend_anim_token") || "";
+        let me = null;
+        let uploadedBase64 = "";
+        let uploadedMime = "image/jpeg";
+        let uploadedImgObj = null;
+        let activeCaption = "TĂNG FOLLOW & TƯƠNG TÁC NHANH";
+        let activeMotion = "zoom_in";
+        let activeParticle = "sparkles";
+
+        const canvas = document.getElementById("animCanvas");
+        const ctx = canvas.getContext("2d");
+        const particles = Array.from({ length: 28 }, () => ({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: 2 + Math.random() * 4,
+            vy: 0.6 + Math.random() * 1.6
+        }));
+
+        function drawFrame(timeMs) {
+            const t = timeMs * 0.001;
+            ctx.fillStyle = "#0b1120";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            if (uploadedImgObj) {
+                let scale = 1.05 + Math.sin(t * 1.4) * 0.05;
+                let offsetX = 0;
+                if (activeMotion === "pan_left_right") {
+                    scale = 1.15;
+                    offsetX = Math.sin(t * 1.1) * 35;
+                } else if (activeMotion === "float_pulse") {
+                    scale = 1.08 + Math.cos(t * 2) * 0.04;
+                }
+                const drawW = canvas.width * scale;
+                const drawH = canvas.height * scale;
+                const dx = (canvas.width - drawW) / 2 + offsetX;
+                const dy = (canvas.height - drawH) / 2;
+                ctx.drawImage(uploadedImgObj, dx, dy, drawW, drawH);
+            } else {
+                const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+                grad.addColorStop(0, "#1d4ed8");
+                grad.addColorStop(1, "#0f172a");
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
+
+            // Hiệu ứng hạt chuyển động tự động
+            if (activeParticle !== "none") {
+                ctx.fillStyle = "rgba(255,255,255,0.65)";
+                for (const p of particles) {
+                    p.y -= p.vy;
+                    if (p.y < -10) {
+                        p.y = canvas.height + 10;
+                        p.x = Math.random() * canvas.width;
+                    }
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            // Chữ hoạt hình nổi bật
+            const pulse = 1 + Math.sin(t * 4) * 0.04;
+            ctx.save();
+            ctx.translate(canvas.width / 2, canvas.height * 0.78);
+            ctx.scale(pulse, pulse);
+            ctx.fillStyle = "rgba(0,0,0,0.65)";
+            ctx.fillRect(-230, -42, 460, 84);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 26px system-ui, sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(String(activeCaption || "").slice(0, 34), 0, 0);
+            ctx.restore();
+
+            requestAnimationFrame(drawFrame);
+        }
+        requestAnimationFrame(drawFrame);
+
+        function handleImageUpload(ev) {
+            const file = ev.target.files?.[0];
+            if (!file) return;
+            uploadedMime = file.type || "image/jpeg";
+            const reader = new FileReader();
+            reader.onload = () => {
+                const dataUrl = String(reader.result || "");
+                uploadedBase64 = dataUrl.split(",")[1] || "";
+                const img = new Image();
+                img.onload = () => { uploadedImgObj = img; };
+                img.src = dataUrl;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function applyVideoToPreview(vid) {
+            const cfg = vid.animation_config || {};
+            activeCaption = cfg.overlay_text || vid.hook_3s || vid.title || "XU HƯỚNG MỚI";
+            activeMotion = cfg.motion_type || "zoom_in";
+            activeParticle = cfg.particle_effect || "sparkles";
+        }
+
+        function recordAndDownloadWebM() {
+            if (!canvas.captureStream) return alert("Trình duyệt không hỗ trợ xuất stream trực tiếp.");
+            const stream = canvas.captureStream(30);
+            const recorder = new MediaRecorder(stream, { mimeType: "video/webm" });
+            const chunks = [];
+            recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+            recorder.onstop = () => {
+                const blob = new Blob(chunks, { type: "video/webm" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "ai-trend-animation.webm";
+                a.click();
+                URL.revokeObjectURL(url);
+            };
+            recorder.start();
+            setTimeout(() => recorder.stop(), 4000);
+            alert("Đang ghi 4 giây video hoạt hình miễn phí, file .webm sẽ tự tải xuống...");
+        }
+
+        function openTab(id, btn) {
+            ["studioTab", "planTab", "adminTab"].forEach((t) => document.getElementById(t).classList.add("hidden"));
+            document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+            document.getElementById(id).classList.remove("hidden");
+            if (btn) btn.classList.add("active");
+            if (id === "adminTab") loadAdmin();
+        }
+
+        function renderUI() {
+            const st = document.getElementById("userStatus");
+            const authSec = document.getElementById("authSection");
+            const adminBtn = document.getElementById("adminNavBtn");
+            const logoutBtn = document.getElementById("logoutNavBtn");
+            if (!me) {
+                st.textContent = "Chưa đăng nhập";
+                authSec.classList.remove("hidden");
+                adminBtn.classList.add("hidden");
+                logoutBtn.classList.add("hidden");
+                return;
+            }
+            st.textContent = `${me.name} (${me.email}) • Gói: ${me.plan.toUpperCase()} • Lượt dùng: ${me.usageCount}`;
+            authSec.classList.add("hidden");
+            logoutBtn.classList.remove("hidden");
+            if (me.role === "admin") adminBtn.classList.remove("hidden");
+            else adminBtn.classList.add("hidden");
+        }
+
+        async function initSession() {
+            if (!token) return renderUI();
+            const res = await fetch("/.netlify/functions/auth", {
+                headers: { Authorization: `Bearer ${token}` }
+            });
+            if (!res.ok) {
+                token = "";
+                localStorage.removeItem("trend_anim_token");
+                me = null;
+                return renderUI();
+            }
+            const data = await res.json();
+            me = data.user;
+            renderUI();
+        }
+
+        async function auth(action) {
+            const name = document.getElementById("regName").value;
+            const email = document.getElementById("authEmail").value;
+            const password = document.getElementById("authPass").value;
+            const res = await fetch("/.netlify/functions/auth", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ action, name, email, password })
+            });
+            const data = await res.json();
+            if (!res.ok) return alert(data.error || "Lỗi xác thực");
+            token = data.token;
+            localStorage.setItem("trend_anim_token", token);
+            me = data.user;
+            renderUI();
+        }
+
+        function logout() {
+            token = "";
+            me = null;
+            localStorage.removeItem("trend_anim_token");
+            renderUI();
+        }
+
+        async function runTrendAI() {
+            if (!token) return alert("Vui lòng đăng nhập trước.");
+            const topic = document.getElementById("topicInput").value;
+            const platform = document.getElementById("platformInput").value;
+            const animStyle = document.getElementById("animStyleInput").value;
+            const count = Number(document.getElementById("countInput").value || 3);
+
+            document.getElementById("videosResult").innerHTML = "<p>AI đang kiểm tra ảnh và tạo chuỗi video đạt xu hướng...</p>";
+
+            const res = await fetch("/.netlify/functions/vision_video", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    topic,
+                    platform,
+                    animStyle,
+                    count,
+                    imageBase64: uploadedBase64,
+                    imageMimeType: uploadedMime
+                })
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                document.getElementById("videosResult").innerHTML = `<p style="color:#f87171">${data.error || "Có lỗi xảy ra"}</p>`;
+                return;
+            }
+
+            if (me) {
+                me.usageCount = data.usageCount;
+                renderUI();
+            }
+
+            if (data.image_audit) {
+                document.getElementById("auditResult").innerHTML = `
+          <div class="box">
+            <h3>Kết quả kiểm tra & nâng cấp ảnh (${data.image_audit.quality_score || ""})</h3>
+            <p><b>Đánh giá ảnh:</b> ${data.image_audit.inspection_notes || ""}</p>
+            <p><b>Cách làm ảnh & video đẹp hơn:</b> ${data.image_audit.enhancement_tips || ""}</p>
+          </div>
+        `;
+            }
+
+            const vids = data.videos || [];
+            if (vids[0]) applyVideoToPreview(vids[0]);
+
+            document.getElementById("videosResult").innerHTML = vids
+                .map((v, idx) => `
+          <div class="box">
+            <h3>#${idx + 1}: ${v.title || ""}</h3>
+            <p><b>Lý do đạt xu hướng:</b> ${v.trend_reason || ""}</p>
+            <p><b>Hook 3s:</b> ${v.hook_3s || ""}</p>
+            <p><b>Kịch bản:</b> ${v.script || ""}</p>
+            <p><b>Tăng tương tác & lượt theo dõi:</b> ${v.engagement_booster || ""}</p>
+            <p><b>Hoạt hình tự động:</b> ${JSON.stringify(v.animation_config || {})}</p>
+            <button class="btn" onclick='applyVideoToPreview(${JSON.stringify(v).replace(/'/g, "&#39;")})'>Xem thử hoạt hình trên khung</button>
+          </div>
+        `)
+                .join("");
+        }
+
+        async function changePlan(targetPlan) {
+            if (!token) return alert("Vui lòng đăng nhập.");
+            const res = await fetch("/.netlify/functions/upgrade", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`
+                },
+                body: JSON.stringify({ targetPlan })
+            });
+            const data = await res.json();
+            if (!res.ok) return alert(data.error);
+            me = data.user;
+            renderUI();
+            alert(data.message);
+        }
+
+        async function loadAdmin() {
+            const res = await fetch("/.netlify/functions/admin", {
+                headers: { Authorization: `Bearer ${token}` }
+            });
+            const data = await res.json();
+            if (!res.ok) return alert(data.error);
+
+            document.getElementById("adminSummary").innerHTML = `
+        <div class="box"><b>Tổng người dùng:</b> ${data.stats.totalUsers}</div>
+        <div class="box"><b>Tài khoản hoạt động:</b> ${data.stats.activeUsers}</div>
+        <div class="box"><b>Tổng lượt AI đã chạy:</b> ${data.stats.totalRequests}</div>
+      `;
+
+            document.getElementById("adminTableBody").innerHTML = data.users
+                .map((u) => `
+          <tr>
+            <td>${u.email}</td>
+            <td>${u.plan.toUpperCase()}</td>
+            <td>${u.role}</td>
+            <td>${u.usageCount}</td>
+            <td>${u.banned ? "Đã khóa" : "Hoạt động"}</td>
+            <td>
+              <button class="btn" onclick="adminUpdate('${u.email}', 'set_plan', 'pro')">Pro</button>
+              <button class="btn btn-green" onclick="adminUpdate('${u.email}', 'set_plan', 'free')">Free</button>
+              <button class="btn btn-red" onclick="adminBan('${u.email}', ${!u.banned})">${u.banned ? "Mở" : "Khóa"}</button>
+            </td>
+          </tr>
+        `)
+                .join("");
+
+            document.getElementById("adminLogBox").textContent = (data.logs || [])
+                .map((l) => `[${l.time}] [${l.type}] ${l.userEmail} -> ${l.decryptedInfo}`)
+                .join("\n");
+        }
+
+        async function adminUpdate(targetEmail, action, plan) {
+            await fetch("/.netlify/functions/admin", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`
+                },
+                body: JSON.stringify({ action, targetEmail, plan })
+            });
+            loadAdmin();
+        }
+
+        async function adminBan(targetEmail, banned) {
+            await fetch("/.netlify/functions/admin", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`
+                },
+                body: JSON.stringify({ action: "toggle_ban", targetEmail, banned })
+            });
+            loadAdmin();
+        }
+
+        initSession();
+    </script>
+</body>
+
+</html>

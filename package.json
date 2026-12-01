@@ -1,0 +1,8 @@
+{
+  "name": "trend-ai-animation-studio",
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "netlify dev"
+  }
+}
